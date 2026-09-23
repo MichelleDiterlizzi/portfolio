@@ -35,6 +35,71 @@
       "description": "Intensive training with a high volume of practical programming hours, focused on the use of architectures, APIs, and databases. This technical foundation gives me great agility in coding and makes it easier to understand DAM theory with excellent performance."
     }
   },
+  "qualifications": {
+    "title": "QUALIFICATIONS",
+    "table": {
+      "cnnc": "Qualification (CNNC)",
+      "uc": "Unit of Competency (UC)",
+      "modules": "Professional Modules",
+      "jobs": "Occupations / Job Positions"
+    },
+    "data": [
+      {
+        "id": "1",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0223_3",
+        "uc_name": "Configure and explore computing systems.",
+        "modules": [
+          { "code": "0483", "name": "Computing Systems" },
+          { "code": "0373", "name": "Markup Languages" }
+        ],
+        "jobs": "Computing Systems Technician, Application Maintenance Technician."
+      },
+      {
+        "id": "2",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0226_3",
+        "uc_name": "Program with object-oriented languages and development tools.",
+        "modules": [
+          { "code": "0485", "name": "Programming" },
+          { "code": "0487", "name": "Development Environments" }
+        ],
+        "jobs": "General Purpose Application Developer, Application Programmer."
+      },
+      {
+        "id": "3",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0224_3",
+        "uc_name": "Configure and manage database management systems.",
+        "modules": [
+          { "code": "0484", "name": "Databases" },
+          { "code": "0486", "name": "Data Access" }
+        ],
+        "jobs": "Database Administrator, Data Storage Technician."
+      },
+      {
+        "id": "4",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0227_3",
+        "uc_name": "Develop software components in graphical user interface and multimedia environments.",
+        "modules": [
+          { "code": "0488", "name": "Interface Development" },
+          { "code": "0489", "name": "Multimedia and Mobile Device Programming" }
+        ],
+        "jobs": "Mobile Application Developer, UI/UX Designer."
+      },
+      {
+        "id": "5",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0225_3",
+        "uc_name": "Integrate components in enterprise management systems.",
+        "modules": [
+          { "code": "0490", "name": "Service and Process Programming" }
+        ],
+        "jobs": "ERP/CRM Systems Developer, Systems Integrator."
+      }
+    ]
+  },
   "contact": {
     "name": "Name",
     "email": "Email",

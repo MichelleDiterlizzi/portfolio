@@ -35,6 +35,71 @@
       "description": "Formación intensiva con un alto volumen de horas de programación práctica, centrada en el uso de arquitecturas, APIs y bases de datos. Esta base técnica me aporta una gran agilidad en el código y me facilita comprender la teoría de DAM con un excelente rendimiento."
     }
   },
+  "qualifications": {
+    "title": "CUALIFICACIONES",
+    "table": {
+      "cnnc": "Cualificación (CNNC)",
+      "uc": "Unidad de Competencia (UC)",
+      "modules": "Módulos Profesionales",
+      "jobs": "Ocupaciones / Empleos Laborales"
+    },
+    "data": [
+      {
+        "id": "1",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0223_3",
+        "uc_name": "Configurar y explorar sistemas informáticos.",
+        "modules": [
+          { "code": "0483", "name": "Sistemas Informáticos" },
+          { "code": "0373", "name": "Lenguajes de Marcas" }
+        ],
+        "jobs": "Técnico/a en sistemas, Técnico/a en mantenimiento de aplicaciones."
+      },
+      {
+        "id": "2",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0226_3",
+        "uc_name": "Programar con lenguajes de orientación a objetos y herramientas de desarrollo.",
+        "modules": [
+          { "code": "0485", "name": "Programación" },
+          { "code": "0487", "name": "Entornos de Desarrollo" }
+        ],
+        "jobs": "Desarrollador/a de aplicaciones de propósito general, Programador/a de aplicaciones."
+      },
+      {
+        "id": "3",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0224_3",
+        "uc_name": "Configurar y gestionar sistemas de gestión de bases de datos.",
+        "modules": [
+          { "code": "0484", "name": "Bases de Datos" },
+          { "code": "0486", "name": "Acceso a Datos" }
+        ],
+        "jobs": "Gestor/a de bases de datos, Técnico/a en almacenamiento de datos."
+      },
+      {
+        "id": "4",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0227_3",
+        "uc_name": "Desarrollar componentes de software en entornos de interfaz gráfica y multimedia.",
+        "modules": [
+          { "code": "0488", "name": "Desarrollo de Interfaces" },
+          { "code": "0489", "name": "Programación Multimedia y Dispositivos Móviles" }
+        ],
+        "jobs": "Desarrollador/a de aplicaciones móviles, Diseñador/a de interfaces (UI/UX)."
+      },
+      {
+        "id": "5",
+        "cnnc": "IFC155_3",
+        "uc_code": "UC0225_3",
+        "uc_name": "Integrar componentes en sistemas de gestión empresarial.",
+        "modules": [
+          { "code": "0490", "name": "Programación de Servicios y Procesos" }
+        ],
+        "jobs": "Desarrollador/a de sistemas ERP/CRM, Integrador/a de sistemas."
+      }
+    ]
+  },
   "contact": {
     "name": "Nombre",
     "email": "Correo electrónico",

@@ -1,0 +1,155 @@
+.qualifications-section {
+  padding: 3rem 1rem;
+  background: var(--bg, #01031f);
+}
+
+.qualifications-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.qualifications-container h2 {
+  text-align: center;
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.qualifications-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.qualifications-table thead {
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.qualifications-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.qualifications-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 200ms ease;
+}
+
+.qualifications-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.qualifications-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.qualifications-table td {
+  padding: 1rem;
+  vertical-align: top;
+}
+
+.cnnc-cell {
+  font-weight: 600;
+  color: #88c0d9;
+  min-width: 100px;
+  text-align: center;
+}
+
+.uc-cell {
+  min-width: 250px;
+}
+
+.uc-cell strong {
+  display: block;
+  color: #88c0d9;
+  margin-bottom: 0.3rem;
+}
+
+.uc-cell p {
+  margin: 0;
+  color: #d0d0d0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.modules-cell {
+  min-width: 220px;
+}
+
+.modules-cell ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modules-cell li {
+  padding: 0.3rem 0;
+  color: #d0d0d0;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.modules-cell strong {
+  display: inline-block;
+  color: #88c0d9;
+  min-width: 50px;
+}
+
+.jobs-cell {
+  min-width: 250px;
+  color: #d0d0d0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+  .qualifications-table {
+    font-size: 0.85rem;
+  }
+
+  .qualifications-table th,
+  .qualifications-table td {
+    padding: 0.75rem;
+  }
+
+  .uc-cell,
+  .modules-cell,
+  .jobs-cell {
+    min-width: auto;
+  }
+
+  .qualifications-container h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-wrapper {
+    padding: 10px;
+  }
+
+  .qualifications-table {
+    font-size: 0.8rem;
+  }
+
+  .qualifications-table th,
+  .qualifications-table td {
+    padding: 0.5rem;
+  }
+
+  .cnnc-cell {
+    min-width: 70px;
+  }
+}
