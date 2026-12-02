@@ -31,6 +31,7 @@
 
 .qualifications-table thead {
   background: rgba(255, 255, 255, 0.08);
+  width: 100%;
   border-bottom: 2px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -44,10 +45,6 @@
 .qualifications-table tbody tr {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background-color 200ms ease;
-}
-
-.qualifications-table tbody tr:last-child {
-  border-bottom: none;
 }
 
 .qualifications-table tbody tr:hover {
