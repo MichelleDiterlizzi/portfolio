@@ -1,20 +1,3 @@
-.qualifications-section {
-  padding: 3rem 1rem;
-  background: var(--bg, #01031f);
-}
-
-.qualifications-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.qualifications-container h2 {
-  text-align: center;
-  font-weight: 500;
-  font-size: 1.8rem;
-  margin-bottom: 2rem;
-}
-
 .table-wrapper {
   overflow-x: auto;
   background: rgba(255, 255, 255, 0.06);
@@ -127,9 +110,6 @@
     min-width: auto;
   }
 
-  .qualifications-container h2 {
-    font-size: 1.5rem;
-  }
 }
 
 @media (max-width: 480px) {

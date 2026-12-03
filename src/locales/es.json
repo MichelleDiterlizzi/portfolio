@@ -27,7 +27,59 @@
     "dam": {
       "title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
       "date": "2025 - En curso",
-      "description": "Formación oficial en modalidad online mediante un alto grado de autonomía y disciplina. Enfocada en adquirir una base profunda en arquitectura de software y sistemas, desarrollando proyectos en diferentes entornos como Windows y Linux. Todo ello impulsado por una sólida vocación y capacidad para la autoformación continua."
+      "description": "Formación oficial en modalidad online mediante un alto grado de autonomía y disciplina. Enfocada en adquirir una base profunda en arquitectura de software y sistemas, desarrollando proyectos en diferentes entornos como Windows y Linux. Todo ello impulsado por una sólida vocación y capacidad para la autoformación continua.",
+      "profile": {
+        "button": "Ver perfil profesional del título",
+        "title": "Perfil profesional del título",
+        "close": "Cerrar perfil profesional",
+        "tabs": {
+          "general": "Competencia general",
+          "capabilities": "Capacidades clave",
+          "competencies": "Competencias profesionales, personales y sociales",
+          "objectives": "Objetivos generales del título"
+        },
+        "sections": {
+          "general": {
+            "content": "Desarrollar, implantar, documentar y mantener aplicaciones informáticas multiplataforma, utilizando tecnologías y entornos de desarrollo específicos, garantizando el acceso a los datos de forma segura y cumpliendo los criterios de usabilidad y calidad exigidos en los estándares establecidos."
+          },
+          "capabilities": {
+            "items": {
+              "autonomy": "Autonomía: capacidad para trabajar de manera independiente, tomar decisiones técnicas y gestionar el propio aprendizaje continuo.",
+              "initiative": "Iniciativa e innovación: proponer soluciones tecnológicas eficientes y adaptarse a nuevos lenguajes, frameworks o entornos.",
+              "organization": "Organización del trabajo: planificar fases de desarrollo, gestionar tiempos y documentar procesos de manera estructurada.",
+              "teamwork": "Trabajo en equipo: colaborar con otros perfiles técnicos y comunicarse eficazmente con clientes o usuarios finales.",
+              "problemSolving": "Resolución de problemas: diagnosticar errores, depurar código y resolver incidencias de despliegue o rendimiento."
+            }
+          },
+          "competencies": {
+            "items": {
+              "systems": "Configurar y explotar sistemas informáticos, adaptando la configuración lógica del sistema según las necesidades de uso y los criterios establecidos.",
+              "databases": "Gestionar bases de datos, interpretando su diseño lógico y verificando la integridad, consistencia, seguridad y accesibilidad de los datos.",
+              "applications": "Desarrollar aplicaciones multiplataforma con acceso a bases de datos utilizando lenguajes, librerías y herramientas adecuados a las especificaciones.",
+              "interfaces": "Desarrollar interfaces gráficas de usuario interactivas y con la usabilidad adecuada, empleando componentes visuales estándar o implementando componentes específicos.",
+              "mobile": "Desarrollar aplicaciones para teléfonos, tabletas y otros dispositivos móviles empleando técnicas y entornos de desarrollo específicos.",
+              "erp": "Participar en la implantación de sistemas ERP-CRM evaluando la utilidad de cada uno de sus módulos, garantizando la integridad de la información.",
+              "testing": "Realizar pruebas y verificar el funcionamiento de los componentes de software desarrollados.",
+              "documentation": "Elaborar y mantener documentación técnica y de usuario cumpliendo con los estándares establecidos.",
+              "resolution": "Resolver situaciones, problemas o contingencias con iniciativa y autonomía en el ámbito de su competencia."
+            }
+          },
+          "objectives": {
+            "items": {
+              "systems": "Ajustar la configuración lógica analizando las necesidades y criterios establecidos para configurar y explotar sistemas informáticos.",
+              "databases": "Identificar las técnicas y herramientas para gestionar bases de datos, asegurando la integridad y seguridad de la información.",
+              "applications": "Seleccionar y emplear lenguajes, herramientas y librerías para desarrollar aplicaciones multiplataforma con acceso a datos.",
+              "interfaces": "Diseñar y implementar interfaces gráficas de usuario aplicando criterios de usabilidad y accesibilidad.",
+              "mobile": "Utilizar técnicas y entornos específicos para desarrollar aplicaciones orientadas a dispositivos móviles.",
+              "distributed": "Aplicar técnicas de programación concurrente y distribuida para desarrollar aplicaciones eficientes y comunicaciones en red.",
+              "erp": "Evaluar e implantar módulos de sistemas ERP-CRM para adaptarlos a los procesos de negocio de la organización.",
+              "testing": "Diseñar y ejecutar planes de pruebas para verificar la calidad, rendimiento y fiabilidad del software.",
+              "documentation": "Redactar documentación técnica y manuales de usuario siguiendo normas y estándares de calidad.",
+              "professional": "Desarrollar la autonomía, el espíritu emprendedor y el trabajo en equipo para integrarse en entornos profesionales tecnológicos."
+            }
+          }
+        }
+      }
     },
     "bootcamp": {
       "title": "BootCamp FullStack Developer",
@@ -37,6 +89,8 @@
   },
   "qualifications": {
     "title": "CUALIFICACIONES",
+    "button": "Ver cualificaciones profesionales",
+    "close": "Cerrar cualificaciones",
     "table": {
       "cnnc": "Cualificación (CNNC)",
       "uc": "Unidad de Competencia (UC)",

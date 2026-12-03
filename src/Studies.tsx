@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import './Studies.css'
 import { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import Qualifications from './Qualifications'
 
 const AnimatedCounter = ({ value, duration = 1000, isActive }: { value: number; duration?: number; isActive: boolean }) => {
     const [count, setCount] = useState(0)
@@ -37,14 +39,30 @@ const sampleStudies = [
   },
 ];
 
+type ProfileTab = 'general' | 'capabilities' | 'competencies' | 'objectives'
+
 function Studies() {
     const [index, setIndex] = useState(0)
+    const [isProfileOpen, setIsProfileOpen] = useState(false)
+    const [activeProfileTab, setActiveProfileTab] = useState<ProfileTab>('general')
     const circleRefs = useRef<Map<number, HTMLLIElement | null>>(new Map())
+    const profileTabRefs = useRef<Array<HTMLButtonElement | null>>([])
+    const profileButtonRef = useRef<HTMLButtonElement | null>(null)
     const items = sampleStudies // reemplaza por tus estudios reales
+    const profileTabs = ['general', 'capabilities', 'competencies', 'objectives'] as const
+    const profileItemKeys = {
+        capabilities: ['autonomy', 'initiative', 'organization', 'teamwork', 'problemSolving'],
+        competencies: ['systems', 'databases', 'applications', 'interfaces', 'mobile', 'erp', 'testing', 'documentation', 'resolution'],
+        objectives: ['systems', 'databases', 'applications', 'interfaces', 'mobile', 'distributed', 'erp', 'testing', 'documentation', 'professional'],
+    } as const
 
     const prev = () => setIndex((i) => (i - 1 + items.length) % items.length)
     const next = () => setIndex((i) => (i + 1) % items.length)
     const goTo = (i: number) => setIndex(i)
+    const closeProfile = () => {
+        setIsProfileOpen(false)
+        profileButtonRef.current?.focus()
+    }
 
     useEffect(() => {
         circleRefs.current.forEach((circle, idx) => {
@@ -57,6 +75,17 @@ function Studies() {
             }
         })
     }, [index])
+
+    useEffect(() => {
+        if (!isProfileOpen) return
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') closeProfile()
+        }
+
+        window.addEventListener('keydown', handleKeyDown)
+        return () => window.removeEventListener('keydown', handleKeyDown)
+    }, [isProfileOpen])
 
     if (!items || items.length === 0) return null
 
@@ -109,6 +138,22 @@ function Studies() {
                                             <p className="study-hours-label">{t(`studies.labels.practiceHours`)}</p>
                                         </div>
                                     </div>
+                                    {s.id === 'dam' && (
+                                        <div className="study-actions">
+                                            <button
+                                                ref={profileButtonRef}
+                                                className="profile-open-button"
+                                                type="button"
+                                                onClick={() => {
+                                                    setActiveProfileTab('general')
+                                                    setIsProfileOpen(true)
+                                                }}
+                                            >
+                                                {t('studies.dam.profile.button')}
+                                            </button>
+                                            <Qualifications />
+                                        </div>
+                                    )}
                                 </li>
                             ))}
                         </ul>
@@ -130,6 +175,77 @@ function Studies() {
                     ))}
                 </div>
             </div>
+            {isProfileOpen && createPortal(
+                <div
+                    className="profile-modal-backdrop"
+                    onMouseDown={(event) => {
+                        if (event.target === event.currentTarget) closeProfile()
+                    }}
+                >
+                    <section
+                        className="profile-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="dam-profile-title"
+                    >
+                        <div className="profile-modal-header">
+                            <h3 id="dam-profile-title">{t('studies.dam.profile.title')}</h3>
+                            <button
+                                className="profile-close-button"
+                                type="button"
+                                onClick={closeProfile}
+                                aria-label={t('studies.dam.profile.close')}
+                                autoFocus
+                            >
+                                ×
+                            </button>
+                        </div>
+                        <div className="profile-tabs" role="tablist" aria-label={t('studies.dam.profile.title')}>
+                            {profileTabs.map((tab, tabIndex) => (
+                                <button
+                                    key={tab}
+                                    ref={(element) => { profileTabRefs.current[tabIndex] = element }}
+                                    className={`profile-tab${activeProfileTab === tab ? ' active' : ''}`}
+                                    id={`dam-profile-tab-${tab}`}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeProfileTab === tab}
+                                    aria-controls="dam-profile-panel"
+                                    tabIndex={activeProfileTab === tab ? 0 : -1}
+                                    onClick={() => setActiveProfileTab(tab)}
+                                    onKeyDown={(event) => {
+                                        const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+                                        if (!direction) return
+                                        event.preventDefault()
+                                        const nextIndex = (tabIndex + direction + profileTabs.length) % profileTabs.length
+                                        setActiveProfileTab(profileTabs[nextIndex])
+                                        profileTabRefs.current[nextIndex]?.focus()
+                                    }}
+                                >
+                                    {t(`studies.dam.profile.tabs.${tab}`)}
+                                </button>
+                            ))}
+                        </div>
+                        <div
+                            className="profile-tab-panel"
+                            id="dam-profile-panel"
+                            role="tabpanel"
+                            aria-labelledby={`dam-profile-tab-${activeProfileTab}`}
+                        >
+                            {activeProfileTab === 'general' ? (
+                                <p>{t('studies.dam.profile.sections.general.content')}</p>
+                            ) : (
+                                <ul>
+                                    {profileItemKeys[activeProfileTab].map((key) => (
+                                        <li key={key}>{t(`studies.dam.profile.sections.${activeProfileTab}.items.${key}`)}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </section>
+                </div>,
+                document.body
+            )}
         </section>
     )
 }

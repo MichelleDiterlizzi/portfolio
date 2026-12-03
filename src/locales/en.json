@@ -27,7 +27,59 @@
     "dam": {
       "title": "Higher Technical Degree in Multi-platform Application Development (DAM)",
       "date": "2025 - Present",
-      "description": "Official online training driven by a high degree of autonomy and discipline. Focused on acquiring a deep foundation in software architecture and systems, developing projects in different environments such as Windows and Linux. All driven by a solid vocation and capacity for continuous self-learning."
+      "description": "Official online training driven by a high degree of autonomy and discipline. Focused on acquiring a deep foundation in software architecture and systems, developing projects in different environments such as Windows and Linux. All driven by a solid vocation and capacity for continuous self-learning.",
+      "profile": {
+        "button": "View the qualification's professional profile",
+        "title": "Qualification professional profile",
+        "close": "Close professional profile",
+        "tabs": {
+          "general": "General competence",
+          "capabilities": "Key capabilities",
+          "competencies": "Professional, personal and social competencies",
+          "objectives": "General objectives of the qualification"
+        },
+        "sections": {
+          "general": {
+            "content": "Develop, deploy, document and maintain cross-platform computer applications using specific technologies and development environments, ensuring secure data access and meeting the usability and quality criteria required by established standards."
+          },
+          "capabilities": {
+            "items": {
+              "autonomy": "Autonomy: ability to work independently, make technical decisions and manage continuous learning.",
+              "initiative": "Initiative and innovation: propose efficient technology solutions and adapt to new languages, frameworks or environments.",
+              "organization": "Work organization: plan development phases, manage time and document processes in a structured way.",
+              "teamwork": "Teamwork: collaborate with other technical profiles and communicate effectively with clients or end users.",
+              "problemSolving": "Problem-solving: diagnose errors, debug code and resolve deployment or performance issues."
+            }
+          },
+          "competencies": {
+            "items": {
+              "systems": "Configure and operate computer systems, adapting their logical configuration to usage needs and established criteria.",
+              "databases": "Manage databases by interpreting their logical design and verifying data integrity, consistency, security and accessibility.",
+              "applications": "Develop cross-platform applications with database access using languages, libraries and tools appropriate to the specifications.",
+              "interfaces": "Develop interactive graphical user interfaces with appropriate usability, using standard visual components or implementing specific components.",
+              "mobile": "Develop applications for phones, tablets and other mobile devices using specific techniques and development environments.",
+              "erp": "Participate in implementing ERP-CRM systems, assessing the usefulness of each module and ensuring information integrity.",
+              "testing": "Test and verify the operation of developed software components.",
+              "documentation": "Prepare and maintain technical and user documentation in accordance with established standards.",
+              "resolution": "Resolve situations, problems or contingencies with initiative and autonomy within the scope of one's competence."
+            }
+          },
+          "objectives": {
+            "items": {
+              "systems": "Adjust logical configuration by analyzing established needs and criteria for configuring and operating computer systems.",
+              "databases": "Identify techniques and tools for managing databases, ensuring information integrity and security.",
+              "applications": "Select and use languages, tools and libraries to develop cross-platform applications with data access.",
+              "interfaces": "Design and implement graphical user interfaces by applying usability and accessibility criteria.",
+              "mobile": "Use specific techniques and environments to develop applications for mobile devices.",
+              "distributed": "Apply concurrent and distributed programming techniques to develop efficient applications and network communications.",
+              "erp": "Evaluate and implement ERP-CRM system modules to adapt them to the organization's business processes.",
+              "testing": "Design and execute test plans to verify software quality, performance and reliability.",
+              "documentation": "Write technical documentation and user manuals following quality standards and guidelines.",
+              "professional": "Develop autonomy, an entrepreneurial mindset and teamwork skills to integrate into professional technology environments."
+            }
+          }
+        }
+      }
     },
     "bootcamp": {
       "title": "FullStack Developer BootCamp",
@@ -37,6 +89,8 @@
   },
   "qualifications": {
     "title": "QUALIFICATIONS",
+    "button": "View professional qualifications",
+    "close": "Close qualifications",
     "table": {
       "cnnc": "Qualification (CNNC)",
       "uc": "Unit of Competency (UC)",
