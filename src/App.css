@@ -9,7 +9,8 @@
   margin: 0 auto;
   display: flex;
   justify-content: center;
-  padding: 32px 20px 64px;
+  padding: 16px 20px 64px;
+  scroll-margin-top: 8rem;
 }
 
 .body-inner {
@@ -224,6 +225,10 @@
 @media (max-width: 980px) {
   .site-header {
     flex-wrap: wrap;
+  }
+
+  .body-section {
+    scroll-margin-top: 12rem;
   }
 
   .nav-links {

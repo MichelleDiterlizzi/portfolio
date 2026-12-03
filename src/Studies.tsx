@@ -1,8 +1,32 @@
 import { useTranslation } from 'react-i18next'
 import './Studies.css'
 import { useState, useEffect, useRef } from 'react'
-import { createPortal } from 'react-dom'
 import Qualifications from './Qualifications'
+import interestsImage from './assets/img/test_interessos.png'
+import occupationsImage from './assets/img/ocupaciones.png'
+
+
+const keepOpenedAccordionVisible = (event: Event) => {
+    const details = event.target
+    if (!(details instanceof HTMLDetailsElement) || !details.open) return
+
+    const summary = details.querySelector('summary')
+    if (!summary) return
+
+    requestAnimationFrame(() => {
+        if (!details.isConnected) return
+
+        const { top, bottom } = summary.getBoundingClientRect()
+        const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0
+        const visibleTop = headerHeight + 12
+
+        if (top < visibleTop) {
+            window.scrollBy({ top: top - visibleTop, behavior: 'smooth' })
+        } else if (bottom > window.innerHeight) {
+            window.scrollBy({ top: bottom - window.innerHeight, behavior: 'smooth' })
+        }
+    })
+}
 
 const AnimatedCounter = ({ value, duration = 1000, isActive }: { value: number; duration?: number; isActive: boolean }) => {
     const [count, setCount] = useState(0)
@@ -39,15 +63,11 @@ const sampleStudies = [
   },
 ];
 
-type ProfileTab = 'general' | 'capabilities' | 'competencies' | 'objectives'
-
 function Studies() {
+    const { t } = useTranslation()
     const [index, setIndex] = useState(0)
-    const [isProfileOpen, setIsProfileOpen] = useState(false)
-    const [activeProfileTab, setActiveProfileTab] = useState<ProfileTab>('general')
     const circleRefs = useRef<Map<number, HTMLLIElement | null>>(new Map())
-    const profileTabRefs = useRef<Array<HTMLButtonElement | null>>([])
-    const profileButtonRef = useRef<HTMLButtonElement | null>(null)
+    const studiesSectionRef = useRef<HTMLElement | null>(null)
     const items = sampleStudies // reemplaza por tus estudios reales
     const profileTabs = ['general', 'capabilities', 'competencies', 'objectives'] as const
     const profileItemKeys = {
@@ -59,10 +79,6 @@ function Studies() {
     const prev = () => setIndex((i) => (i - 1 + items.length) % items.length)
     const next = () => setIndex((i) => (i + 1) % items.length)
     const goTo = (i: number) => setIndex(i)
-    const closeProfile = () => {
-        setIsProfileOpen(false)
-        profileButtonRef.current?.focus()
-    }
 
     useEffect(() => {
         circleRefs.current.forEach((circle, idx) => {
@@ -77,22 +93,17 @@ function Studies() {
     }, [index])
 
     useEffect(() => {
-        if (!isProfileOpen) return
+        const section = studiesSectionRef.current
+        if (!section) return
 
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') closeProfile()
-        }
-
-        window.addEventListener('keydown', handleKeyDown)
-        return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [isProfileOpen])
+        section.addEventListener('toggle', keepOpenedAccordionVisible, true)
+        return () => section.removeEventListener('toggle', keepOpenedAccordionVisible, true)
+    }, [])
 
     if (!items || items.length === 0) return null
 
-    const { t } = useTranslation();
-
     return (
-        <section className="studies-section" id="estudios">
+        <section ref={studiesSectionRef} className="studies-section" id="estudios">
             <div className="studies-shell">
                 <h2 className="studies-title">{t('title.studies')}</h2>
 
@@ -140,17 +151,27 @@ function Studies() {
                                     </div>
                                     {s.id === 'dam' && (
                                         <div className="study-actions">
-                                            <button
-                                                ref={profileButtonRef}
-                                                className="profile-open-button"
-                                                type="button"
-                                                onClick={() => {
-                                                    setActiveProfileTab('general')
-                                                    setIsProfileOpen(true)
-                                                }}
-                                            >
-                                                {t('studies.dam.profile.button')}
-                                            </button>
+                                            <section className="study-detail-group" aria-labelledby="dam-profile-heading">
+                                                <h4 className="study-detail-title" id="dam-profile-heading">{t('studies.dam.profile.title')}</h4>
+                                                <div className="activity-accordion">
+                                                    {profileTabs.map((tab) => (
+                                                        <details className="activity-accordion-item" key={tab} name="dam-profile-sections">
+                                                            <summary>{t(`studies.dam.profile.tabs.${tab}`)}</summary>
+                                                            <div className="activity-accordion-content">
+                                                                {tab === 'general' ? (
+                                                                    <p>{t('studies.dam.profile.sections.general.content')}</p>
+                                                                ) : (
+                                                                    <ul>
+                                                                        {profileItemKeys[tab].map((key) => (
+                                                                            <li key={key}>{t(`studies.dam.profile.sections.${tab}.items.${key}`)}</li>
+                                                                        ))}
+                                                                    </ul>
+                                                                )}
+                                                            </div>
+                                                        </details>
+                                                    ))}
+                                                </div>
+                                            </section>
                                             <Qualifications />
                                         </div>
                                     )}
@@ -175,77 +196,99 @@ function Studies() {
                     ))}
                 </div>
             </div>
-            {isProfileOpen && createPortal(
-                <div
-                    className="profile-modal-backdrop"
-                    onMouseDown={(event) => {
-                        if (event.target === event.currentTarget) closeProfile()
-                    }}
-                >
-                    <section
-                        className="profile-modal"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="dam-profile-title"
-                    >
-                        <div className="profile-modal-header">
-                            <h3 id="dam-profile-title">{t('studies.dam.profile.title')}</h3>
-                            <button
-                                className="profile-close-button"
-                                type="button"
-                                onClick={closeProfile}
-                                aria-label={t('studies.dam.profile.close')}
-                                autoFocus
-                            >
-                                ×
-                            </button>
-                        </div>
-                        <div className="profile-tabs" role="tablist" aria-label={t('studies.dam.profile.title')}>
-                            {profileTabs.map((tab, tabIndex) => (
-                                <button
-                                    key={tab}
-                                    ref={(element) => { profileTabRefs.current[tabIndex] = element }}
-                                    className={`profile-tab${activeProfileTab === tab ? ' active' : ''}`}
-                                    id={`dam-profile-tab-${tab}`}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={activeProfileTab === tab}
-                                    aria-controls="dam-profile-panel"
-                                    tabIndex={activeProfileTab === tab ? 0 : -1}
-                                    onClick={() => setActiveProfileTab(tab)}
-                                    onKeyDown={(event) => {
-                                        const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
-                                        if (!direction) return
-                                        event.preventDefault()
-                                        const nextIndex = (tabIndex + direction + profileTabs.length) % profileTabs.length
-                                        setActiveProfileTab(profileTabs[nextIndex])
-                                        profileTabRefs.current[nextIndex]?.focus()
-                                    }}
-                                >
-                                    {t(`studies.dam.profile.tabs.${tab}`)}
-                                </button>
+
+            <div className="activity-sections">
+                <section className="activity-section" id="actividad-2" aria-labelledby="activity-2-title">
+                    <h2 className="activity-title" id="activity-2-title">{t('activities.interests.title')}</h2>
+                    <div className="activity-card">
+                        <h3>{t('activities.interests.identification')}</h3>
+                        <img
+                            className="interests-image"
+                            src={interestsImage}
+                            alt={t('activities.interests.imageAlt')}
+                        />
+                        <h3 className="occupations-title">{t('activities.interests.occupations')}</h3>
+                        <img
+                            className="interests-image"
+                            src={occupationsImage}
+                            alt={t('activities.interests.occupationsImageAlt')}
+                        />
+                    </div>
+                </section>
+
+                <section className="activity-section" id="actividad-3" aria-labelledby="activity-3-title">
+                    <h2 className="activity-title" id="activity-3-title">{t('activities.personal.title')}</h2>
+
+                    <section className="activity-subsection" aria-labelledby="personal-brand-title">
+                        <h3 className="activity-subtitle" id="personal-brand-title">{t('activities.personal.brand.title')}</h3>
+                        <div className="activity-accordion">
+                            {(['presence', 'risks', 'selection', 'actions'] as const).map((key) => (
+                                <details className="activity-accordion-item" key={key} name="personal-brand-sections">
+                                    <summary>{t(`activities.personal.brand.sections.${key}.title`)}</summary>
+                                    <div className="activity-accordion-content">
+                                        {key === 'actions' ? (
+                                            <ul>
+                                                {(['privacy', 'platforms', 'audits'] as const).map((action) => (
+                                                    <li key={action}>
+                                                        {t(`activities.personal.brand.sections.actions.items.${action}`)}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p>{t(`activities.personal.brand.sections.${key}.content`)}</p>
+                                        )}
+                                    </div>
+                                </details>
                             ))}
                         </div>
-                        <div
-                            className="profile-tab-panel"
-                            id="dam-profile-panel"
-                            role="tabpanel"
-                            aria-labelledby={`dam-profile-tab-${activeProfileTab}`}
-                        >
-                            {activeProfileTab === 'general' ? (
-                                <p>{t('studies.dam.profile.sections.general.content')}</p>
-                            ) : (
-                                <ul>
-                                    {profileItemKeys[activeProfileTab].map((key) => (
-                                        <li key={key}>{t(`studies.dam.profile.sections.${activeProfileTab}.items.${key}`)}</li>
-                                    ))}
-                                </ul>
-                            )}
+                    </section>
+
+                    <section className="activity-subsection" aria-labelledby="learning-environment-title">
+                        <h3 className="activity-subtitle" id="learning-environment-title">{t('activities.personal.learning.title')}</h3>
+                        <p className="learning-intro">{t('activities.personal.learning.intro')}</p>
+                        <div className="activity-accordion">
+                            {(['mobile', 'web', 'data', 'ai'] as const).map((key, index) => (
+                                <details className="activity-accordion-item" key={key} name="learning-environment-sections">
+                                    <summary>
+                                        {index + 1}. {t(`activities.personal.learning.areas.${key}.title`)}
+                                    </summary>
+                                    <div className="activity-accordion-content">
+                                        <p><strong>{t('activities.personal.learning.sources')}</strong> {t(`activities.personal.learning.areas.${key}.sources`)}</p>
+                                        <p><strong>{t('activities.personal.learning.tools')}</strong> {t(`activities.personal.learning.areas.${key}.tools`)}</p>
+                                    </div>
+                                </details>
+                            ))}
                         </div>
                     </section>
-                </div>,
-                document.body
-            )}
+
+                    <section className="activity-subsection" id="reflexion" aria-labelledby="reflection-title">
+                        <h3 className="activity-subtitle" id="reflection-title">{t('activities.personal.reflection.title')}</h3>
+                        <div className="activity-accordion">
+                            <details className="activity-accordion-item" name="reflection-sections">
+                                <summary>{t('activities.personal.reflection.learning.title')}</summary>
+                                <div className="activity-accordion-content">
+                                    <p>{t('activities.personal.reflection.learning.content')}</p>
+                                </div>
+                            </details>
+                            <details className="activity-accordion-item" name="reflection-sections">
+                                <summary>{t('activities.personal.reflection.goals.title')}</summary>
+                                <div className="activity-accordion-content">
+                                    <p>{t('activities.personal.reflection.goals.intro')}</p>
+                                    <ol className="career-goals">
+                                        {(['short', 'medium', 'long'] as const).map((key) => (
+                                            <li key={key}>
+                                                <h4>{t(`activities.personal.reflection.goals.stages.${key}.title`)}</h4>
+                                                <p><strong>{t('activities.personal.reflection.goals.actions')}</strong> {t(`activities.personal.reflection.goals.stages.${key}.actions`)}</p>
+                                                <p><strong>{t('activities.personal.reflection.goals.outcome')}</strong> {t(`activities.personal.reflection.goals.stages.${key}.outcome`)}</p>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                </section>
+            </div>
         </section>
     )
 }

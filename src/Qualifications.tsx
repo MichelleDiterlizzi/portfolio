@@ -1,7 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import './Qualifications.css'
-import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 
 interface Qualification {
   id: string
@@ -131,98 +128,38 @@ const qualificationsEN: Qualification[] = [
 
 function Qualifications() {
   const { t, i18n } = useTranslation()
-  const [isOpen, setIsOpen] = useState(false)
-  const buttonRef = useRef<HTMLButtonElement | null>(null)
   const qualifications = i18n.language === 'en' ? qualificationsEN : qualificationsES
-  const close = () => {
-    setIsOpen(false)
-    buttonRef.current?.focus()
-  }
-
-  useEffect(() => {
-    if (!isOpen) return
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close()
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen])
 
   return (
-    <>
-      <button
-        ref={buttonRef}
-        className="profile-open-button"
-        type="button"
-        onClick={() => setIsOpen(true)}
-      >
-        {t('qualifications.button')}
-      </button>
-      {isOpen && createPortal(
-        <div
-          className="profile-modal-backdrop"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) close()
-          }}
-        >
-          <section
-            className="profile-modal qualifications-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="qualifications-modal-title"
-          >
-            <div className="profile-modal-header">
-              <h3 id="qualifications-modal-title">{t('qualifications.title')}</h3>
-              <button
-                className="profile-close-button"
-                type="button"
-                onClick={close}
-                aria-label={t('qualifications.close')}
-                autoFocus
-              >
-                ×
-              </button>
+    <section className="study-detail-group" aria-labelledby="qualifications-heading">
+      <h4 className="study-detail-title" id="qualifications-heading">{t('qualifications.title')}</h4>
+      <div className="activity-accordion">
+        {qualifications.map((qualification) => (
+          <details className="activity-accordion-item" key={qualification.id} name="qualification-records">
+            <summary>
+              <span>
+                <strong>{qualification.cnnc} · {qualification.uc_code}</strong>
+                <br />
+                {qualification.uc_name}
+              </span>
+            </summary>
+            <div className="activity-accordion-content">
+              <p><strong>{t('qualifications.table.modules')}:</strong></p>
+              <ul>
+                {qualification.modules.map((module) => (
+                  <li key={module.code}>
+                    <strong>{module.code}</strong> {module.name}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <strong>{t('qualifications.table.jobs')}:</strong> {qualification.jobs}
+              </p>
             </div>
-            <div className="table-wrapper">
-              <table className="qualifications-table">
-                <thead>
-                  <tr>
-                    <th>{t('qualifications.table.cnnc')}</th>
-                    <th>{t('qualifications.table.uc')}</th>
-                    <th>{t('qualifications.table.modules')}</th>
-                    <th>{t('qualifications.table.jobs')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {qualifications.map((qualification) => (
-                    <tr key={qualification.id}>
-                      <td className="cnnc-cell">{qualification.cnnc}</td>
-                      <td className="uc-cell">
-                        <strong>{qualification.uc_code}</strong>
-                        <p>{qualification.uc_name}</p>
-                      </td>
-                      <td className="modules-cell">
-                        <ul>
-                          {qualification.modules.map((module) => (
-                            <li key={module.code}>
-                              <strong>{module.code}</strong> {module.name}
-                            </li>
-                          ))}
-                        </ul>
-                      </td>
-                      <td className="jobs-cell">{qualification.jobs}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </div>,
-        document.body
-      )}
-    </>
+          </details>
+        ))}
+      </div>
+    </section>
   )
 }
 
