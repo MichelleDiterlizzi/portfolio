@@ -2,6 +2,9 @@
   "nav": {
     "aboutMe": "Sobre mí",
     "studies": "Estudios",
+    "activity2": "Actividad 2",
+    "activity3": "Actividad 3",
+    "reflection": "Reflexión",
     "skills": "Habilidades",
     "contact": "Contacto"
   },
@@ -27,7 +30,57 @@
     "dam": {
       "title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
       "date": "2025 - En curso",
-      "description": "Formación oficial en modalidad online mediante un alto grado de autonomía y disciplina. Enfocada en adquirir una base profunda en arquitectura de software y sistemas, desarrollando proyectos en diferentes entornos como Windows y Linux. Todo ello impulsado por una sólida vocación y capacidad para la autoformación continua."
+      "description": "Formación oficial en modalidad online mediante un alto grado de autonomía y disciplina. Enfocada en adquirir una base profunda en arquitectura de software y sistemas, desarrollando proyectos en diferentes entornos como Windows y Linux. Todo ello impulsado por una sólida vocación y capacidad para la autoformación continua.",
+      "profile": {
+        "title": "Perfil profesional del título",
+        "tabs": {
+          "general": "Competencia general",
+          "capabilities": "Capacidades clave",
+          "competencies": "Competencias profesionales, personales y sociales",
+          "objectives": "Objetivos generales del título"
+        },
+        "sections": {
+          "general": {
+            "content": "Desarrollar, implantar, documentar y mantener aplicaciones informáticas multiplataforma, utilizando tecnologías y entornos de desarrollo específicos, garantizando el acceso a los datos de forma segura y cumpliendo los criterios de usabilidad y calidad exigidos en los estándares establecidos."
+          },
+          "capabilities": {
+            "items": {
+              "autonomy": "Autonomía: capacidad para trabajar de manera independiente, tomar decisiones técnicas y gestionar el propio aprendizaje continuo.",
+              "initiative": "Iniciativa e innovación: proponer soluciones tecnológicas eficientes y adaptarse a nuevos lenguajes, frameworks o entornos.",
+              "organization": "Organización del trabajo: planificar fases de desarrollo, gestionar tiempos y documentar procesos de manera estructurada.",
+              "teamwork": "Trabajo en equipo: colaborar con otros perfiles técnicos y comunicarse eficazmente con clientes o usuarios finales.",
+              "problemSolving": "Resolución de problemas: diagnosticar errores, depurar código y resolver incidencias de despliegue o rendimiento."
+            }
+          },
+          "competencies": {
+            "items": {
+              "systems": "Configurar y explotar sistemas informáticos, adaptando la configuración lógica del sistema según las necesidades de uso y los criterios establecidos.",
+              "databases": "Gestionar bases de datos, interpretando su diseño lógico y verificando la integridad, consistencia, seguridad y accesibilidad de los datos.",
+              "applications": "Desarrollar aplicaciones multiplataforma con acceso a bases de datos utilizando lenguajes, librerías y herramientas adecuados a las especificaciones.",
+              "interfaces": "Desarrollar interfaces gráficas de usuario interactivas y con la usabilidad adecuada, empleando componentes visuales estándar o implementando componentes específicos.",
+              "mobile": "Desarrollar aplicaciones para teléfonos, tabletas y otros dispositivos móviles empleando técnicas y entornos de desarrollo específicos.",
+              "erp": "Participar en la implantación de sistemas ERP-CRM evaluando la utilidad de cada uno de sus módulos, garantizando la integridad de la información.",
+              "testing": "Realizar pruebas y verificar el funcionamiento de los componentes de software desarrollados.",
+              "documentation": "Elaborar y mantener documentación técnica y de usuario cumpliendo con los estándares establecidos.",
+              "resolution": "Resolver situaciones, problemas o contingencias con iniciativa y autonomía en el ámbito de su competencia."
+            }
+          },
+          "objectives": {
+            "items": {
+              "systems": "Ajustar la configuración lógica analizando las necesidades y criterios establecidos para configurar y explotar sistemas informáticos.",
+              "databases": "Identificar las técnicas y herramientas para gestionar bases de datos, asegurando la integridad y seguridad de la información.",
+              "applications": "Seleccionar y emplear lenguajes, herramientas y librerías para desarrollar aplicaciones multiplataforma con acceso a datos.",
+              "interfaces": "Diseñar y implementar interfaces gráficas de usuario aplicando criterios de usabilidad y accesibilidad.",
+              "mobile": "Utilizar técnicas y entornos específicos para desarrollar aplicaciones orientadas a dispositivos móviles.",
+              "distributed": "Aplicar técnicas de programación concurrente y distribuida para desarrollar aplicaciones eficientes y comunicaciones en red.",
+              "erp": "Evaluar e implantar módulos de sistemas ERP-CRM para adaptarlos a los procesos de negocio de la organización.",
+              "testing": "Diseñar y ejecutar planes de pruebas para verificar la calidad, rendimiento y fiabilidad del software.",
+              "documentation": "Redactar documentación técnica y manuales de usuario siguiendo normas y estándares de calidad.",
+              "professional": "Desarrollar la autonomía, el espíritu emprendedor y el trabajo en equipo para integrarse en entornos profesionales tecnológicos."
+            }
+          }
+        }
+      }
     },
     "bootcamp": {
       "title": "BootCamp FullStack Developer",
@@ -35,11 +88,104 @@
       "description": "Formación intensiva con un alto volumen de horas de programación práctica, centrada en el uso de arquitecturas, APIs y bases de datos. Esta base técnica me aporta una gran agilidad en el código y me facilita comprender la teoría de DAM con un excelente rendimiento."
     }
   },
+  "activities": {
+    "interests": {
+      "title": "ACTIVIDAD 2. Ámbito de interés",
+      "identification": "Identificación de los intereses profesionales",
+      "imageAlt": "Resultado del test de intereses profesionales",
+      "occupations": "Ocupaciones",
+      "occupationsImageAlt": "Imagen de las ocupaciones profesionales"
+    },
+    "personal": {
+      "title": "ACTIVIDAD 3. La marca personal y el entorno personal de aprendizaje",
+      "brand": {
+        "title": "3.1 Mi marca personal",
+        "sections": {
+          "presence": {
+            "title": "1. Presencia en buscadores y redes sociales",
+            "content": "Al realizar una búsqueda de mi nombre y apellidos en Google, el primer resultado vinculado a mi persona es mi perfil de Facebook. Debido a su configuración de privacidad, la información visible de forma pública se limita únicamente a mi nombre, género y fotografía de perfil. Por otro lado, al buscar mi nombre en plataformas como Instagram, no aparecen resultados asociados a mí, ya que utilizo un seudónimo y mantengo la cuenta en modo privado. Finalmente, el resultado más destacado y completo corresponde a mi perfil profesional en LinkedIn. En esta red se detalla mi formación académica, experiencia e intereses, estando todo el contenido enfocado hacia el sector IT y el desarrollo de sistemas informáticos."
+          },
+          "risks": {
+            "title": "2. Evaluación de riesgos para la imagen profesional",
+            "content": "Tras analizar los resultados obtenidos, considero que actualmente no existe ningún contenido público que pueda perjudicar o comprometer mi imagen profesional, ya que la exposición de mi vida personal está debidamente restringida."
+          },
+          "selection": {
+            "title": "3. Impacto en un proceso de selección laboral",
+            "content": "Estimo que mi huella digital actual tendría un impacto positivo en un proceso de selección. Al mantener mis perfiles personales privados o desvinculados de mi nombre real, la atención de los reclutadores se dirige directamente hacia LinkedIn. Allí encuentran una carta de presentación formal, estructurada y alineada con el perfil técnico que busco proyectar en el ámbito tecnológico."
+          },
+          "actions": {
+            "title": "4. Acciones de mejora para mi identidad digital",
+            "items": {
+              "privacy": "Mantener la privacidad de los perfiles personales: asegurar de forma continua que las redes sociales de uso de ocio o personal permanezcan privadas y desvinculadas de mi identidad profesional.",
+              "platforms": "Potenciar mi presencia en plataformas profesionales: seguir optimizando mi perfil de LinkedIn (y valorar la creación de perfiles en plataformas como GitHub) compartiendo proyectos, logros académicos y contenido relevante del sector IT para consolidar una imagen profesional sólida.",
+              "audits": "Realizar auditorías periódicas (egosurfing): efectuar búsquedas regulares de mi nombre en modo incógnito para verificar qué información sigue siendo pública y garantizar que no aparezcan datos comprometidos o desactualizados."
+            }
+          }
+        }
+      },
+      "learning": {
+        "title": "3.2 Mi entorno personal de aprendizaje (EPA)",
+        "intro": "En el sector tecnológico, la actualización constante es indispensable. Para seguir evolucionando de forma autónoma como desarrolladora de aplicaciones multiplataforma y Full Stack, estructuro mi entorno personal de aprendizaje en cuatro áreas fundamentales:",
+        "sources": "Fuentes de información:",
+        "tools": "Instrumentos digitales:",
+        "areas": {
+          "mobile": {
+            "title": "Desarrollo de Aplicaciones Multiplataforma y Móviles",
+            "sources": "Documentación oficial de los distintos ecosistemas y lenguajes orientados a objetos (como Java, Kotlin o frameworks multiplataforma), guías de diseño de interfaces móviles y canales técnicos especializados en arquitectura de aplicaciones.",
+            "tools": "Entornos de desarrollo integrado, emuladores de dispositivos móviles y sistemas de control de versiones (Git y GitHub) para gestionar y analizar repositorios de proyectos."
+          },
+          "web": {
+            "title": "Desarrollo Web Full Stack (Frontend y Backend)",
+            "sources": "Documentación oficial de tecnologías web (React, TypeScript, MDN Web Docs), artículos sobre arquitectura de APIs REST y foros de resolución de incidencias como Stack Overflow.",
+            "tools": "Entornos de ejecución como Node.js, herramientas de empaquetado como Vite, herramientas de inspección del navegador (DevTools) y clientes para pruebas de servicios web y APIs (como Postman)."
+          },
+          "data": {
+            "title": "Gestión de Datos, Persistencia y Sistemas",
+            "sources": "Documentación técnica de sistemas gestores de bases de datos relacionales y no relacionales, además de tutoriales prácticos sobre modelado de datos, consultas avanzadas y despliegue de servicios.",
+            "tools": "Gestores de bases de datos (como MySQL Workbench, DBeaver o similares), contenedores y entornos locales de servidor para simular entornos de producción."
+          },
+          "ai": {
+            "title": "Inteligencia Artificial aplicada al desarrollo y gestión del conocimiento",
+            "sources": "Boletines tecnológicos (newsletters) sobre buenas prácticas de programación, arquitectura limpia e integración de soluciones de IA en aplicaciones.",
+            "tools": "Asistentes de desarrollo basados en IA (como ChatGPT, Claude o GitHub Copilot) como apoyo para depurar errores, optimizar código y explorar enfoques alternativos, combinados con herramientas de documentación personal para almacenar apuntes técnicos y fragmentos de código reutilizables."
+          }
+        }
+      },
+      "reflection": {
+        "title": "3.3 Reflexión final",
+        "learning": {
+          "title": "Aprendizajes adquiridos y evolución académica",
+          "content": "La elaboración de este EAF1 me ha permitido detenerme a analizar mi trayectoria con perspectiva y tomar conciencia real de mi evolución técnica. Al iniciar el ciclo formativo de grado superior en Desarrollo de Aplicaciones Multiplataforma (DAM), arrastraba ciertas inseguridades, sin embargo, el avance en los estudios me ha demostrado que el bootcamp cursado previamente me proporcionó una base técnica muy sólida. Aunque soy consciente de que en el sector tecnológico el aprendizaje es continuo, hoy me siento orgullosa del nivel alcanzado y de mi capacidad para afrontar retos de programación reales. Además, esta actividad me ha enseñado la importancia de gestionar estratégicamente mi identidad digital y de estructurar mi Entorno Personal de Aprendizaje (EPA) para mantenerme actualizada de forma autónoma."
+        },
+        "goals": {
+          "title": "Objetivos laborales e itinerario profesional",
+          "intro": "Mi objetivo profesional es consolidarme como desarrolladora de aplicaciones multiplataforma y Full Stack dentro de una empresa tecnológica con un equipo comprometido, donde el factor humano sea relevante y podamos crecer y aportar valor de forma conjunta. Para alcanzar esta meta, he diseñado el siguiente itinerario profesional:",
+          "actions": "Acciones y formación:",
+          "outcome": "Resultado previsto:",
+          "stages": {
+            "short": {
+              "title": "Corto plazo (próximos 3-6 meses) – Consolidación técnica y portfolio",
+              "actions": "Finalizar proyectos prácticos propios tanto en entornos multiplataforma como web para ampliar mi repositorio en GitHub e integrarlos en mi portfolio profesional.",
+              "outcome": "Contar con una carta de presentación técnica sólida y demostrable que respalde mis conocimientos antes de terminar los estudios."
+            },
+            "medium": {
+              "title": "Medio plazo (próximos 6-12 meses) – Inserción laboral temprana y prácticas",
+              "actions": "Compaginar los tres semestres restantes de DAM con la búsqueda activa de una empresa para realizar las prácticas curriculares (FCT) o un puesto junior que me permita adquirir experiencia real en producción.",
+              "outcome": "Dar el salto al entorno laboral antes de finalizar el ciclo formativo, acumulando experiencia práctica en metodologías de trabajo en equipo y arquitecturas reales."
+            },
+            "long": {
+              "title": "Largo plazo (a partir de 1,5-2 años) – Estabilidad y crecimiento profesional",
+              "actions": "Titularme oficialmente como Técnica Superior en DAM y continuar especializándome de forma continua mediante mi EPA (especialmente en arquitecturas limpias e integración de IA).",
+              "outcome": "Lograr la contratación indefinida (ya sea mediante continuidad tras las prácticas o en una nueva compañía) y consolidarme como desarrolladora de sistemas informáticos con autonomía y proyección dentro de un equipo estable."
+            }
+          }
+        }
+      }
+    }
+  },
   "qualifications": {
-    "title": "CUALIFICACIONES",
+    "title": "Cualificaciones profesionales",
     "table": {
-      "cnnc": "Cualificación (CNNC)",
-      "uc": "Unidad de Competencia (UC)",
       "modules": "Módulos Profesionales",
       "jobs": "Ocupaciones / Empleos Laborales"
     },

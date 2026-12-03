@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import './Qualifications.css'
 
 interface Qualification {
   id: string
@@ -129,48 +128,36 @@ const qualificationsEN: Qualification[] = [
 
 function Qualifications() {
   const { t, i18n } = useTranslation()
-  
   const qualifications = i18n.language === 'en' ? qualificationsEN : qualificationsES
 
   return (
-    <section className="qualifications-section">
-      <div className="qualifications-container">
-        <h2>{t('qualifications.title')}</h2>
-        
-        
-        <div className="table-wrapper">
-          <table className="qualifications-table">
-            <thead>
-              <tr>
-                <th>{t('qualifications.table.cnnc')}</th>
-                <th>{t('qualifications.table.uc')}</th>
-                <th>{t('qualifications.table.modules')}</th>
-                <th>{t('qualifications.table.jobs')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {qualifications.map((qualification: Qualification) => (
-                <tr key={qualification.id}>
-                  <td className="cnnc-cell">{qualification.cnnc}</td>
-                  <td className="uc-cell">
-                    <strong>{qualification.uc_code}</strong>
-                    <p>{qualification.uc_name}</p>
-                  </td>
-                  <td className="modules-cell">
-                    <ul>
-                      {qualification.modules.map((module) => (
-                        <li key={module.code}>
-                          <strong>{module.code}</strong> {module.name}
-                        </li>
-                      ))}
-                    </ul>
-                  </td>
-                  <td className="jobs-cell">{qualification.jobs}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+    <section className="study-detail-group" aria-labelledby="qualifications-heading">
+      <h4 className="study-detail-title" id="qualifications-heading">{t('qualifications.title')}</h4>
+      <div className="activity-accordion">
+        {qualifications.map((qualification) => (
+          <details className="activity-accordion-item" key={qualification.id} name="qualification-records">
+            <summary>
+              <span>
+                <strong>{qualification.cnnc} · {qualification.uc_code}</strong>
+                <br />
+                {qualification.uc_name}
+              </span>
+            </summary>
+            <div className="activity-accordion-content">
+              <p><strong>{t('qualifications.table.modules')}:</strong></p>
+              <ul>
+                {qualification.modules.map((module) => (
+                  <li key={module.code}>
+                    <strong>{module.code}</strong> {module.name}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <strong>{t('qualifications.table.jobs')}:</strong> {qualification.jobs}
+              </p>
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   )

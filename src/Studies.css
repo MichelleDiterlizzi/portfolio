@@ -196,6 +196,161 @@
   max-width: 250px;
 }
 
+.study-actions {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.study-detail-group {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.study-detail-title {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 1.05rem;
+}
+
+.activity-sections {
+  display: grid;
+  gap: 2.5rem;
+  margin: 3rem auto 0;
+  max-width: 880px;
+}
+
+.activity-section {
+  display: grid;
+  gap: 1.25rem;
+  scroll-margin-top: 10rem;
+}
+
+.activity-title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.activity-card,
+.activity-accordion {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.activity-card {
+  padding: 1.5rem;
+}
+
+.activity-card h3,
+.activity-subtitle {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.interests-image {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 1.25rem auto;
+  border-radius: 10px;
+}
+
+.occupations-title {
+  margin-top: 1.5rem !important;
+}
+
+.activity-subsection {
+  display: grid;
+  gap: 0.85rem;
+  scroll-margin-top: 10rem;
+}
+
+.activity-subtitle {
+  color: var(--text-h);
+}
+
+.learning-intro {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.activity-accordion-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.activity-accordion-item:last-child {
+  border-bottom: 0;
+}
+
+.activity-accordion-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: #f5f8ff;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.activity-accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.activity-accordion-item summary::after {
+  content: '⌄';
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 1.35rem;
+  transition: transform 180ms ease;
+}
+
+.activity-accordion-item[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.activity-accordion-item summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.activity-accordion-content {
+  padding: 0 1.25rem 1.1rem;
+  color: #e2e5ef;
+  line-height: 1.7;
+}
+
+.activity-accordion-content p {
+  margin: 0 0 0.85rem;
+}
+
+.activity-accordion-content p:last-child {
+  margin-bottom: 0;
+}
+
+.activity-accordion-content ul,
+.career-goals {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.activity-accordion-content li::marker {
+  color: var(--primary);
+}
+
+.career-goals h4 {
+  margin: 0 0 0.4rem;
+  color: #f5f8ff;
+}
+
 @media (max-width: 640px) {
   .study-hours-card {
     width: 100%;
@@ -208,5 +363,18 @@
 
   .study-hours-value {
     font-size: 1.7rem;
+  }
+
+  .activity-card {
+    padding: 1rem;
+  }
+
+  .activity-accordion-item summary {
+    padding: 0.9rem 1rem;
+  }
+
+  .activity-accordion-content {
+    padding-right: 1rem;
+    padding-left: 1rem;
   }
 }

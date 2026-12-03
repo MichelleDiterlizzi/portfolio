@@ -6,6 +6,9 @@ import './i18n';
 const navItems = [
     { href: '#sobre-mi', label: 'nav.aboutMe' },
     { href: '#estudios', label: 'nav.studies' },
+    { href: '#actividad-2', label: 'nav.activity2' },
+    { href: '#actividad-3', label: 'nav.activity3' },
+    { href: '#reflexion', label: 'nav.reflection' },
     { href: '#skills', label: 'nav.skills' },
     { href: '#contacto', label: 'nav.contact' },
 ]
@@ -14,19 +17,40 @@ function Header() {
     const [activeSection, setActiveSection] = useState('#sobre-mi')
 
     useEffect(() => {
+        window.history.scrollRestoration = 'manual'
+        window.history.replaceState(
+            null,
+            '',
+            `${window.location.pathname}${window.location.search}#sobre-mi`
+        )
+        window.scrollTo({ top: 0, behavior: 'instant' })
+
         const sections = navItems.map((item) => document.querySelector(item.href))
+        const intersectingSections = new Set<Element>()
 
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        setActiveSection(`#${entry.target.id}`)
+                        intersectingSections.add(entry.target)
+                    } else {
+                        intersectingSections.delete(entry.target)
                     }
                 })
+
+                const visibleSections = sections.filter(
+                    (section): section is Element => section !== null && intersectingSections.has(section)
+                )
+                if (visibleSections.length === 0) return
+
+                const currentSection = visibleSections.reduce((current, section) =>
+                    section.getBoundingClientRect().top > current.getBoundingClientRect().top ? section : current
+                )
+                setActiveSection(`#${currentSection.id}`)
             },
             {
                 rootMargin: '-40% 0px -45% 0px',
-                threshold: 0.1,
+                threshold: 0,
             }
         )
 
@@ -62,6 +86,7 @@ function Header() {
                         key={item.href}
                         href={item.href}
                         className={activeSection === item.href ? 'active' : ''}
+                        onClick={() => setActiveSection(item.href)}
                     >
                         {t(item.label)}
                     </a>

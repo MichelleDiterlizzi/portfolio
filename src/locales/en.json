@@ -2,6 +2,9 @@
   "nav": {
     "aboutMe": "About me",
     "studies": "Studies",
+    "activity2": "Activity 2",
+    "activity3": "Activity 3",
+    "reflection": "Reflection",
     "skills": "Skills",
     "contact": "Contact"
   },
@@ -27,7 +30,57 @@
     "dam": {
       "title": "Higher Technical Degree in Multi-platform Application Development (DAM)",
       "date": "2025 - Present",
-      "description": "Official online training driven by a high degree of autonomy and discipline. Focused on acquiring a deep foundation in software architecture and systems, developing projects in different environments such as Windows and Linux. All driven by a solid vocation and capacity for continuous self-learning."
+      "description": "Official online training driven by a high degree of autonomy and discipline. Focused on acquiring a deep foundation in software architecture and systems, developing projects in different environments such as Windows and Linux. All driven by a solid vocation and capacity for continuous self-learning.",
+      "profile": {
+        "title": "Qualification professional profile",
+        "tabs": {
+          "general": "General competence",
+          "capabilities": "Key capabilities",
+          "competencies": "Professional, personal and social competencies",
+          "objectives": "General objectives of the qualification"
+        },
+        "sections": {
+          "general": {
+            "content": "Develop, deploy, document and maintain cross-platform computer applications using specific technologies and development environments, ensuring secure data access and meeting the usability and quality criteria required by established standards."
+          },
+          "capabilities": {
+            "items": {
+              "autonomy": "Autonomy: ability to work independently, make technical decisions and manage continuous learning.",
+              "initiative": "Initiative and innovation: propose efficient technology solutions and adapt to new languages, frameworks or environments.",
+              "organization": "Work organization: plan development phases, manage time and document processes in a structured way.",
+              "teamwork": "Teamwork: collaborate with other technical profiles and communicate effectively with clients or end users.",
+              "problemSolving": "Problem-solving: diagnose errors, debug code and resolve deployment or performance issues."
+            }
+          },
+          "competencies": {
+            "items": {
+              "systems": "Configure and operate computer systems, adapting their logical configuration to usage needs and established criteria.",
+              "databases": "Manage databases by interpreting their logical design and verifying data integrity, consistency, security and accessibility.",
+              "applications": "Develop cross-platform applications with database access using languages, libraries and tools appropriate to the specifications.",
+              "interfaces": "Develop interactive graphical user interfaces with appropriate usability, using standard visual components or implementing specific components.",
+              "mobile": "Develop applications for phones, tablets and other mobile devices using specific techniques and development environments.",
+              "erp": "Participate in implementing ERP-CRM systems, assessing the usefulness of each module and ensuring information integrity.",
+              "testing": "Test and verify the operation of developed software components.",
+              "documentation": "Prepare and maintain technical and user documentation in accordance with established standards.",
+              "resolution": "Resolve situations, problems or contingencies with initiative and autonomy within the scope of one's competence."
+            }
+          },
+          "objectives": {
+            "items": {
+              "systems": "Adjust logical configuration by analyzing established needs and criteria for configuring and operating computer systems.",
+              "databases": "Identify techniques and tools for managing databases, ensuring information integrity and security.",
+              "applications": "Select and use languages, tools and libraries to develop cross-platform applications with data access.",
+              "interfaces": "Design and implement graphical user interfaces by applying usability and accessibility criteria.",
+              "mobile": "Use specific techniques and environments to develop applications for mobile devices.",
+              "distributed": "Apply concurrent and distributed programming techniques to develop efficient applications and network communications.",
+              "erp": "Evaluate and implement ERP-CRM system modules to adapt them to the organization's business processes.",
+              "testing": "Design and execute test plans to verify software quality, performance and reliability.",
+              "documentation": "Write technical documentation and user manuals following quality standards and guidelines.",
+              "professional": "Develop autonomy, an entrepreneurial mindset and teamwork skills to integrate into professional technology environments."
+            }
+          }
+        }
+      }
     },
     "bootcamp": {
       "title": "FullStack Developer BootCamp",
@@ -35,11 +88,104 @@
       "description": "Intensive training with a high volume of practical programming hours, focused on the use of architectures, APIs, and databases. This technical foundation gives me great agility in coding and makes it easier to understand DAM theory with excellent performance."
     }
   },
+  "activities": {
+    "interests": {
+      "title": "ACTIVITY 2. Area of interest",
+      "identification": "Identifying professional interests",
+      "imageAlt": "Results of the professional interests test",
+      "occupations": "Occupations",
+      "occupationsImageAlt": "Image of professional occupations"
+    },
+    "personal": {
+      "title": "ACTIVITY 3. Personal brand and personal learning environment",
+      "brand": {
+        "title": "3.1 My personal brand",
+        "sections": {
+          "presence": {
+            "title": "1. Presence in search engines and social networks",
+            "content": "When searching for my full name on Google, the first result linked to me is my Facebook profile. Due to its privacy settings, the information publicly visible is limited to my name, gender and profile picture. Searching for my name on platforms such as Instagram does not return any results associated with me, as I use a pseudonym and keep the account private. Finally, the most prominent and complete result is my professional LinkedIn profile. It details my education, experience and interests, with all content focused on the IT sector and computer systems development."
+          },
+          "risks": {
+            "title": "2. Assessing risks to my professional image",
+            "content": "After analysing the results, I consider that there is currently no public content that could harm or compromise my professional image, since access to my personal life is appropriately restricted."
+          },
+          "selection": {
+            "title": "3. Impact on a job selection process",
+            "content": "I believe my current digital footprint would have a positive impact during a selection process. By keeping my personal profiles private or disconnected from my real name, recruiters' attention is directed straight to LinkedIn. There they find a formal, structured introduction aligned with the technical profile I aim to project in the technology sector."
+          },
+          "actions": {
+            "title": "4. Actions to improve my digital identity",
+            "items": {
+              "privacy": "Keep personal profiles private: regularly ensure that leisure or personal social media accounts remain private and separate from my professional identity.",
+              "platforms": "Strengthen my presence on professional platforms: continue improving my LinkedIn profile (and consider creating profiles on platforms such as GitHub) by sharing projects, academic achievements and relevant IT content to build a strong professional image.",
+              "audits": "Carry out regular audits (egosurfing): search for my name periodically in incognito mode to check what information remains public and ensure that no sensitive or outdated information appears."
+            }
+          }
+        }
+      },
+      "learning": {
+        "title": "3.2 My personal learning environment (PLE)",
+        "intro": "In the technology sector, continuous learning is essential. To keep developing independently as a multiplatform application and Full Stack developer, I organise my personal learning environment into four key areas:",
+        "sources": "Information sources:",
+        "tools": "Digital tools:",
+        "areas": {
+          "mobile": {
+            "title": "Multiplatform and mobile application development",
+            "sources": "Official documentation for different ecosystems and object-oriented languages (such as Java, Kotlin or multiplatform frameworks), mobile interface design guides and technical channels specialising in application architecture.",
+            "tools": "Integrated development environments, mobile device emulators and version control systems (Git and GitHub) to manage and explore project repositories."
+          },
+          "web": {
+            "title": "Full Stack web development (Frontend and Backend)",
+            "sources": "Official documentation for web technologies (React, TypeScript, MDN Web Docs), articles on REST API architecture and troubleshooting forums such as Stack Overflow.",
+            "tools": "Runtimes such as Node.js, bundling tools such as Vite, browser inspection tools (DevTools) and clients for testing web services and APIs (such as Postman)."
+          },
+          "data": {
+            "title": "Data management, persistence and systems",
+            "sources": "Technical documentation for relational and non-relational database management systems, as well as practical tutorials on data modelling, advanced queries and service deployment.",
+            "tools": "Database management tools (such as MySQL Workbench, DBeaver or similar), containers and local server environments for simulating production environments."
+          },
+          "ai": {
+            "title": "Artificial intelligence for development and knowledge management",
+            "sources": "Technology newsletters on programming best practices, clean architecture and integrating AI solutions into applications.",
+            "tools": "AI-based development assistants (such as ChatGPT, Claude or GitHub Copilot) to help debug errors, optimise code and explore alternatives, alongside personal documentation tools for storing technical notes and reusable code snippets."
+          }
+        }
+      },
+      "reflection": {
+        "title": "3.3 Final reflection",
+        "learning": {
+          "title": "Learning and academic progress",
+          "content": "Working on this EAF1 has allowed me to pause, reflect on my journey and recognise how much my technical skills have developed. When I started the Higher Vocational Training programme in Multiplatform Application Development (DAM), I had some doubts about my abilities; however, my progress has shown me that the bootcamp I completed earlier gave me a very solid technical foundation. Although I know that learning in technology is continuous, I am proud of the level I have reached and of my ability to tackle real programming challenges. This activity has also taught me the importance of managing my digital identity strategically and structuring my Personal Learning Environment (PLE) so I can keep learning independently."
+        },
+        "goals": {
+          "title": "Career goals and professional roadmap",
+          "intro": "My professional goal is to establish myself as a multiplatform application and Full Stack developer at a technology company with a committed team, where people matter and we can grow and contribute value together. To achieve this, I have designed the following professional roadmap:",
+          "actions": "Actions and training:",
+          "outcome": "Expected outcome:",
+          "stages": {
+            "short": {
+              "title": "Short term (next 3-6 months) – Technical consolidation and portfolio",
+              "actions": "Complete personal practical projects for both multiplatform and web environments, expand my GitHub repository and add them to my professional portfolio.",
+              "outcome": "Build a solid, demonstrable technical introduction that supports my skills before I finish my studies."
+            },
+            "medium": {
+              "title": "Medium term (next 6-12 months) – Early employment and internship",
+              "actions": "Balance the remaining three DAM semesters with an active search for a company where I can complete my curricular internship (FCT) or find a junior role that provides real production experience.",
+              "outcome": "Enter the workplace before completing the programme and gain practical experience with teamwork methodologies and real-world architectures."
+            },
+            "long": {
+              "title": "Long term (from 1.5-2 years) – Stability and professional growth",
+              "actions": "Earn my official Higher Technician qualification in DAM and continue specialising through my PLE, particularly in clean architecture and AI integration.",
+              "outcome": "Secure a permanent position (either by staying on after my internship or joining another company) and establish myself as an autonomous computer systems developer with room to grow in a stable team."
+            }
+          }
+        }
+      }
+    }
+  },
   "qualifications": {
-    "title": "QUALIFICATIONS",
+    "title": "Professional qualifications",
     "table": {
-      "cnnc": "Qualification (CNNC)",
-      "uc": "Unit of Competency (UC)",
       "modules": "Professional Modules",
       "jobs": "Occupations / Job Positions"
     },

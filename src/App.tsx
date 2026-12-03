@@ -2,7 +2,6 @@ import './App.css'
 import Header from './Header'
 import Home from './Home'
 import Studies from './Studies'
-import Qualifications from './Qualifications'
 import Skills from './Skills'
 import Contact from './Contact'
 
@@ -19,7 +18,6 @@ function App() {
       <Header />
       <Home />
       <Studies />
-      <Qualifications />
       <Skills />
       <Contact />
     </main>
